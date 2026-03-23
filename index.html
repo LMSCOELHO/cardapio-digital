@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital Moderno | Pizzaria</title>
+  <meta name="description" content="Cardápio digital moderno e responsivo para pizzaria, com carrinho oculto e envio de pedido pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#0a0d12;
+      --card:#151d28;
+      --text:#f7f8fb;
+      --muted:#9aa5b1;
+      --primary:#ff6b2c;
+      --primary-2:#ff944d;
+      --green:#25D366;
+      --shadow:0 16px 40px rgba(0,0,0,.35);
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,107,44,.14), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,148,77,.10), transparent 25%),
+        linear-gradient(180deg, #0a0d12 0%, #0f141b 100%);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    img{
+      display:block;
+      width:100%;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,input,textarea,select{
+      font:inherit;
+    }
+
+    .container{
+      width:min(1240px, calc(100% - 24px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(10,13,18,.78);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .topbar-content{
+      min-height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      font-size:1.05rem;
+    }
+
+    .logo-badge{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      box-shadow:0 10px 30px rgba(255,107,44,.35);
+      font-size:1.2rem;
+      flex-shrink:0;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .nav a{
+      color:var(--muted);
+      font-weight:700;
+      font-size:.94rem;
+      transition:.2s;
+    }
+
+    .nav a:hover{
+      color:#fff;
+    }
+
+    .hero{
+      padding:40px 0 30px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .hero-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:30px;
+      padding:42px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,107,44,.10);
+      border:1px solid rgba(255,107,44,.18);
+      color:#ffb793;
+      font-size:.82rem;
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      font-size:clamp(2rem, 5vw, 4.1rem);
+      line-height:1.02;
+      letter-spacing:-2px;
+      margin-bottom:18px;
+    }
+
+    .hero h1 span{
+      background:linear-gradient(135deg,var(--primary),#ffc7a3);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.75;
+      font-size:1rem;
+      max-width:650px;
+      margin-bottom:24px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 20px;
+      font-weight:800;
+      transition:.22s ease;
+      min-height:48px;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      box-shadow:0 14px 30px rgba(255,107,44,.24);
+    }
+
+    .btn-outline{
+      background:rgba(255,255,255,.04);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .btn-whats{
+      background:var(--green);
+      color:#fff;
+      box-shadow:0 14px 30px rgba(37,211,102,.20);
+    }
+
+    .hero-image{
+      min-height:430px;
+      border-radius:30px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.72));
+      display:flex;
+      align-items:flex-end;
+      padding:28px;
+    }
+
+    .hero-overlay-box h3{
+      font-size:1.45rem;
+      margin-bottom:8px;
+    }
+
+    .hero-overlay-box p{
+      margin:0;
+      color:rgba(255,255,255,.82);
+      line-height:1.65;
+    }
+
+    .section{
+      padding:18px 0 80px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .section-head h2{
+      font-size:clamp(1.55rem,3vw,2.1rem);
+      letter-spacing:-1px;
+      margin-bottom:8px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      line-height:1.7;
+      max-width:700px;
+    }
+
+    .filters{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .filter-btn{
+      border:none;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+      min-height:46px;
+      transition:.22s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      border-color:transparent;
+      transform:translateY(-1px);
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:22px;
+      overflow:hidden;
+      transition:.25s ease;
+      box-shadow:0 12px 28px rgba(0,0,0,.20);
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,107,44,.18);
+      box-shadow:0 20px 40px rgba(0,0,0,.28);
+    }
+
+    .card-image{
+      position:relative;
+      height:210px;
+      overflow:hidden;
+      background:#10151d;
+    }
+
+    .card-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .35s ease;
+    }
+
+    .card:hover .card-image img{
+      transform:scale(1.04);
+    }
+
+    .badge{
+      position:absolute;
+      top:14px;
+      left:14px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(10,13,18,.70);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(10px);
+      font-size:.78rem;
+      font-weight:800;
+    }
+
+    .card-body{
+      padding:18px;
+    }
+
+    .card-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .card h3{
+      font-size:1.02rem;
+      line-height:1.4;
+    }
+
+    .price{
+      white-space:nowrap;
+      font-weight:900;
+      font-size:.95rem;
+      padding:8px 12px;
+      border-radius:14px;
+      background:rgba(255,107,44,.10);
+      border:1px solid rgba(255,107,44,.16);
+    }
+
+    .desc{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:.93rem;
+      margin-bottom:16px;
+      min-height:78px;
+    }
+
+    .card-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .item-tag{
+      color:#ffb793;
+      font-size:.84rem;
+      font-weight:800;
+    }
+
+    .btn-small{
+      padding:12px 14px;
+      min-height:44px;
+      font-size:.9rem;
+    }
+
+    .cart-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      opacity:0;
+      visibility:hidden;
+      transition:.25s ease;
+      z-index:1400;
+    }
+
+    .cart-overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .floating-cart-btn{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:1500;
+      border:none;
+      cursor:pointer;
+      min-width:64px;
+      height:64px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      font-size:1rem;
+      font-weight:900;
+      box-shadow:0 16px 35px rgba(255,107,44,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:0 18px;
+    }
+
+    .cart-drawer{
+      position:fixed;
+      top:0;
+      right:0;
+      width:min(420px, 100%);
+      height:100vh;
+      background:linear-gradient(180deg,#111823 0%,#0d131b 100%);
+      border-left:1px solid rgba(255,255,255,.08);
+      box-shadow:-20px 0 50px rgba(0,0,0,.35);
+      padding:22px;
+      z-index:1501;
+      overflow-y:auto;
+      transform:translateX(100%);
+      transition:transform .28s ease;
+    }
+
+    .cart-drawer.open{
+      transform:translateX(0);
+    }
+
+    .cart-drawer-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .cart-drawer-header h3{
+      font-size:1.3rem;
+    }
+
+    .close-cart-btn{
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      font-size:1rem;
+      font-weight:800;
+    }
+
+    .cart-sub{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:.94rem;
+      margin-bottom:16px;
+    }
+
+    .cart-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      max-height:320px;
+      overflow:auto;
+      padding-right:4px;
+      margin-bottom:14px;
+    }
+
+    .cart-empty{
+      padding:16px;
+      border-radius:16px;
+      border:1px dashed rgba(255,255,255,.09);
+      background:rgba(255,255,255,.02);
+      color:var(--muted);
+      text-align:center;
+      font-size:.94rem;
+    }
+
+    .cart-item{
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.025);
+      border:1px solid rgba(255,255,255,.05);
+    }
+
+    .cart-item-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      align-items:flex-start;
+    }
+
+    .cart-item-name{
+      font-weight:800;
+      line-height:1.4;
+      font-size:.95rem;
+    }
+
+    .cart-item-price{
+      font-weight:900;
+      white-space:nowrap;
+      font-size:.92rem;
+    }
+
+    .cart-note{
+      color:var(--muted);
+      font-size:.83rem;
+      line-height:1.5;
+    }
+
+    .cart-item-controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .qty-box{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .qty-btn{
+      width:34px;
+      height:34px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:900;
+      font-size:1rem;
+    }
+
+    .qty-value{
+      min-width:18px;
+      text-align:center;
+      font-weight:900;
+    }
+
+    .remove-btn{
+      border:none;
+      background:transparent;
+      color:#ff9b9b;
+      cursor:pointer;
+      font-weight:800;
+      padding:6px 0;
+    }
+
+    .cart-form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .input,
+    .textarea{
+      width:100%;
+      border:none;
+      outline:none;
+      background:#18212d;
+      border:1px solid rgba(255,255,255,.10);
+      color:#fff;
+      border-radius:16px;
+      padding:14px 15px;
+      min-height:48px;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder{
+      color:#aab4c0;
+    }
+
+    select.input{
+      appearance:none;
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      background:#18212d;
+      color:#fff;
+    }
+
+    select.input option{
+      background:#18212d;
+      color:#fff;
+    }
+
+    .textarea{
+      min-height:96px;
+      resize:vertical;
+    }
+
+    .cart-total{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-top:16px;
+      margin:16px 0 14px;
+      border-top:1px solid rgba(255,255,255,.07);
+      font-weight:900;
+      font-size:1rem;
+    }
+
+    .cart-actions{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .full{
+      width:100%;
+    }
+
+    .mini-info{
+      color:var(--muted);
+      line-height:1.6;
+      text-align:center;
+      font-size:.82rem;
+      margin-top:8px;
+    }
+
+    footer{
+      padding:26px 0 80px;
+      border-top:1px solid rgba(255,255,255,.06);
+      text-align:center;
+      color:var(--muted);
+      font-size:.93rem;
+      margin-top:24px;
+    }
+
+    @media (max-width:1120px){
+      .hero-grid{
+        grid-template-columns:1fr;
+      }
+
+      .menu-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:760px){
+      .container{
+        width:min(100% - 16px, 100%);
+      }
+
+      .topbar-content{
+        min-height:auto;
+        padding:14px 0;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav{
+        gap:12px;
+      }
+
+      .hero{
+        padding:22px 0 18px;
+      }
+
+      .hero-box{
+        padding:26px 18px;
+        border-radius:24px;
+      }
+
+      .hero p{
+        font-size:.96rem;
+      }
+
+      .hero-image{
+        min-height:280px;
+        border-radius:24px;
+      }
+
+      .section{
+        padding:16px 0 72px;
+      }
+
+      .filters{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .filter-btn{
+        width:100%;
+      }
+
+      .menu-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+      }
+
+      .card{
+        border-radius:20px;
+      }
+
+      .card-image{
+        height:200px;
+      }
+
+      .card-body{
+        padding:16px;
+      }
+
+      .desc{
+        min-height:auto;
+      }
+
+      .btn,
+      .btn-small{
+        width:100%;
+      }
+
+      .card-footer{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .cart-drawer{
+        width:100%;
+        padding:18px;
+      }
+
+      .floating-cart-btn{
+        right:12px;
+        bottom:12px;
+        height:58px;
+        min-width:58px;
+        font-size:.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-content">
+      <a href="#" class="logo">
+        <div class="logo-badge">🍕</div>
+        <span>Sua Pizzaria</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-box">
+          <div class="hero-tag">🔥 Cardápio digital premium para pizzaria</div>
+          <h1>Escolha sua <span>pizza favorita</span> e envie tudo no WhatsApp</h1>
+          <p>
+            Um cardápio digital moderno, bonito e muito fácil de usar no celular.
+            Seu cliente escolhe os sabores, adiciona ao carrinho e manda o pedido completo em poucos cliques.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#cardapio" class="btn btn-primary">Ver cardápio</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80" alt="Pizza artesanal moderna">
+          <div class="hero-overlay">
+            <div class="hero-overlay-box">
+              <h3>Sabores tradicionais, especiais e doces</h3>
+              <p>Layout bonito, rápido e pensado para converter pedidos no celular.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cardapio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nosso cardápio</h2>
+            <p>
+              Escolha entre pizzas tradicionais, especiais e doces. Adicione ao carrinho e envie tudo no WhatsApp com nome, endereço, pagamento e observações.
+            </p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="tradicional">Tradicionais</button>
+          <button class="filter-btn" data-filter="especial">Especiais</button>
+          <button class="filter-btn" data-filter="doce">Doces</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+
+          <article class="card" data-category="tradicional" data-id="1" data-name="Pizza Calabresa" data-price="49.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80" alt="Pizza de calabresa">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Calabresa</h3>
+                <div class="price">R$ 49,90</div>
+              </div>
+              <p class="desc">Calabresa fatiada, cebola e azeitonas em massa artesanal com molho especial.</p>
+              <div class="card-footer">
+                <span class="item-tag">Mais pedida</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="2" data-name="Pizza Mussarela" data-price="45.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=80" alt="Pizza de mussarela">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Mussarela</h3>
+                <div class="price">R$ 45,90</div>
+              </div>
+              <p class="desc">Queijo mussarela, molho de tomate e orégano para quem ama o sabor clássico.</p>
+              <div class="card-footer">
+                <span class="item-tag">Clássica</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="3" data-name="Pizza Portuguesa" data-price="52.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=1200&q=80" alt="Pizza portuguesa">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Portuguesa</h3>
+                <div class="price">R$ 52,90</div>
+              </div>
+              <p class="desc">Presunto, mussarela, ovo, cebola e azeitona em uma combinação bem recheada.</p>
+              <div class="card-footer">
+                <span class="item-tag">Completa</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="4" data-name="Pizza Frango com Catupiry" data-price="54.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=1200&q=80" alt="Pizza de frango com catupiry">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Frango com Catupiry</h3>
+                <div class="price">R$ 54,90</div>
+              </div>
+              <p class="desc">Frango desfiado com requeijão cremoso e cobertura bem generosa.</p>
+              <div class="card-footer">
+                <span class="item-tag">Cremosa</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="5" data-name="Pizza Marguerita" data-price="48.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=1200&q=80" alt="Pizza marguerita">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Marguerita</h3>
+                <div class="price">R$ 48,90</div>
+              </div>
+              <p class="desc">Mussarela, tomate em rodelas e manjericão fresco com toque especial da casa.</p>
+              <div class="card-footer">
+                <span class="item-tag">Leve e fresca</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="6" data-name="Pizza Quatro Queijos" data-price="58.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1548365328-9f547fb0953b?auto=format&fit=crop&w=1200&q=80" alt="Pizza quatro queijos">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Quatro Queijos</h3>
+                <div class="price">R$ 58,90</div>
+              </div>
+              <p class="desc">Mussarela, provolone, parmesão e gorgonzola ou catupiry em massa leve.</p>
+              <div class="card-footer">
+                <span class="item-tag">Super cremosa</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="7" data-name="Pizza Pepperoni" data-price="56.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=1200&q=80" alt="Pizza pepperoni">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Pepperoni</h3>
+                <div class="price">R$ 56,90</div>
+              </div>
+              <p class="desc">Mussarela e fatias de pepperoni em uma pizza de sabor forte e marcante.</p>
+              <div class="card-footer">
+                <span class="item-tag">Sabor intenso</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="tradicional" data-id="8" data-name="Pizza Atum" data-price="53.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=1200&q=80" alt="Pizza de atum">
+              <span class="badge">Tradicional</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Atum</h3>
+                <div class="price">R$ 53,90</div>
+              </div>
+              <p class="desc">Atum sólido, cebola e azeitona em uma combinação saborosa e muito pedida.</p>
+              <div class="card-footer">
+                <span class="item-tag">Diferenciada</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="especial" data-id="9" data-name="Pizza Alho-Poró com Bacon" data-price="61.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=1200&q=80" alt="Pizza alho-poró com bacon">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Alho-Poró com Bacon</h3>
+                <div class="price">R$ 61,90</div>
+              </div>
+              <p class="desc">Pizza sofisticada com alho-poró suave e bacon crocante.</p>
+              <div class="card-footer">
+                <span class="item-tag">Gourmet</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+<article class="card" data-category="especial" data-id="9" data-name="Pizza Alho-Poró com Bacon" data-price="61.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=1200&q=80" alt="Pizza alho-poró com bacon">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Alho-Poró com Bacon</h3>
+                <div class="price">R$ 61,90</div>
+              </div>
+              <p class="desc">Pizza sofisticada com alho-poró suave e bacon crocante.</p>
+              <div class="card-footer">
+                <span class="item-tag">Gourmet</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+
+
+          <article class="card" data-category="especial" data-id="10" data-name="Pizza Carne Seca com Catupiry" data-price="64.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=1200&q=80" alt="Pizza carne seca com catupiry">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Carne Seca com Catupiry</h3>
+                <div class="price">R$ 64,90</div>
+              </div>
+              <p class="desc">Sabor intenso e brasileiro com carne seca desfiada e catupiry cremoso.</p>
+              <div class="card-footer">
+                <span class="item-tag">Brasileira</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="especial" data-id="11" data-name="Pizza Camarão com Catupiry" data-price="72.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80" alt="Pizza de camarão com catupiry">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Camarão com Catupiry</h3>
+                <div class="price">R$ 72,90</div>
+              </div>
+              <p class="desc">Frutos do mar com requeijão cremoso em uma pizza sofisticada.</p>
+              <div class="card-footer">
+                <span class="item-tag">Premium</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="especial" data-id="12" data-name="Pizza Queijo Brie com Damasco" data-price="69.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?auto=format&fit=crop&w=1200&q=80" alt="Pizza queijo brie com damasco">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Queijo Brie com Damasco</h3>
+                <div class="price">R$ 69,90</div>
+              </div>
+              <p class="desc">Combinação agridoce elegante para um cardápio gourmet diferenciado.</p>
+              <div class="card-footer">
+                <span class="item-tag">Agridoce</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="especial" data-id="13" data-name="Pizza Presunto de Parma com Rúcula" data-price="71.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?auto=format&fit=crop&w=1200&q=80" alt="Pizza presunto de parma com rúcula">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Presunto de Parma com Rúcula</h3>
+                <div class="price">R$ 71,90</div>
+              </div>
+              <p class="desc">Clássico italiano moderno com rúcula fresca e muito sabor.</p>
+              <div class="card-footer">
+                <span class="item-tag">Italiana</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="especial" data-id="14" data-name="Pizza Toscana" data-price="60.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?auto=format&fit=crop&w=1200&q=80" alt="Pizza toscana">
+              <span class="badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Pizza Toscana</h3>
+                <div class="price">R$ 60,90</div>
+              </div>
+              <p class="desc">Calabresa, ovo cozido, ervilha e palmito em uma pizza marcante e completa.</p>
+              <div class="card-footer">
+                <span class="item-tag">Recheada</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="doce" data-id="15" data-name="Pizza Chocolate com Morango" data-price="52.90">
+            <div class="card-image">
+              <img src="pizza-chocolate-morango.png" alt="Pizza doce de chocolate com morango">
+              <span class="badge">Doce</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Chocolate com Morango</h3>
+                <div class="price">R$ 52,90</div>
+              </div>
+              <p class="desc">Cobertura clássica de chocolate com morangos para fechar o pedido com chave de ouro.</p>
+              <div class="card-footer">
+                <span class="item-tag">Doce favorita</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="doce" data-id="16" data-name="Pizza Romeu e Julieta" data-price="49.90">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80" alt="Pizza romeu e julieta">
+              <span class="badge">Doce</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Romeu e Julieta</h3>
+                <div class="price">R$ 49,90</div>
+              </div>
+              <p class="desc">Queijo minas ou mussarela com goiabada em uma combinação amada por todos.</p>
+              <div class="card-footer">
+                <span class="item-tag">Tradicional doce</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="doce" data-id="17" data-name="Pizza Banana com Canela" data-price="47.90">
+            <div class="card-image">
+              <img src="pizza-banana-canela.png" alt="Pizza banana com canela">
+              <span class="badge">Doce</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Banana com Canela</h3>
+                <div class="price">R$ 47,90</div>
+              </div>
+              <p class="desc">Leite condensado, banana e canela em uma pizza doce cremosa e cheirosa.</p>
+              <div class="card-footer">
+                <span class="item-tag">Muito pedida</span>
+                <button class="btn btn-primary btn-small add-to-cart">Adicionar</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <button class="floating-cart-btn" id="openCartBtn" type="button">
+    🛒 <span id="floatingCartCount">0</span>
+  </button>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Seu pedido</h3>
+      <button class="close-cart-btn" id="closeCartBtn" type="button">✕</button>
+    </div>
+
+    <p class="cart-sub">Adicione os sabores, ajuste a quantidade e envie tudo para o WhatsApp.</p>
+
+    <div class="cart-list" id="cartList">
+      <div class="cart-empty">Seu carrinho está vazio.</div>
+    </div>
+
+    <div class="cart-form">
+      <input class="input" id="customerName" type="text" placeholder="Seu nome" />
+      <input class="input" id="customerAddress" type="text" placeholder="Endereço para entrega" />
+
+      <select class="input" id="paymentMethod">
+        <option value="">Forma de pagamento</option>
+        <option value="Dinheiro">Dinheiro</option>
+        <option value="Cartão">Cartão</option>
+        <option value="Pix">Pix</option>
+      </select>
+
+      <input class="input" id="changeFor" type="text" placeholder="Troco para quanto? (se for dinheiro)" style="display:none;" />
+
+      <textarea class="textarea" id="customerNote" placeholder="Observações do pedido: sem cebola, troco para 100, etc."></textarea>
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+
+    <div class="cart-actions">
+      <button class="btn btn-whats full" id="sendWhatsApp">Enviar pedido no WhatsApp</button>
+      <button class="btn btn-outline full" id="clearCart">Limpar carrinho</button>
+    </div>
+
+    <p class="mini-info">
+      Troque o número do WhatsApp no código pelo número real da pizzaria.
+    </p>
+  </aside>
+
+  <footer>
+    © 2026 Sua Pizzaria — Cardápio digital moderno
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "5511977418601";
+
+    const cart = [];
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    const clearCartBtn = document.getElementById("clearCart");
+    const sendWhatsAppBtn = document.getElementById("sendWhatsApp");
+    const customerName = document.getElementById("customerName");
+    const customerAddress = document.getElementById("customerAddress");
+    const customerNote = document.getElementById("customerNote");
+    const paymentMethod = document.getElementById("paymentMethod");
+    const changeFor = document.getElementById("changeFor");
+    const addButtons = document.querySelectorAll(".add-to-cart");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const floatingCartCount = document.getElementById("floatingCartCount");
+
+    function formatPrice(value){
+      return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function findCartItem(id){
+      return cart.find(item => item.id === id);
+    }
+
+    function countItems(){
+      return cart.reduce((total, item) => total + item.quantity, 0);
+    }
+
+    function openCart(){
+      cartDrawer.classList.add("open");
+      cartOverlay.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart(){
+      cartDrawer.classList.remove("open");
+      cartOverlay.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function addToCart(item){
+      const existingItem = findCartItem(item.id);
+
+      if(existingItem){
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          ...item,
+          quantity: 1
+        });
+      }
+
+      renderCart();
+      openCart();
+    }
+
+    function decreaseItem(id){
+      const item = findCartItem(id);
+      if(!item) return;
+
+      item.quantity -= 1;
+
+      if(item.quantity <= 0){
+        removeItem(id);
+      } else {
+        renderCart();
+      }
+    }
+
+    function increaseItem(id){
+      const item = findCartItem(id);
+      if(!item) return;
+
+      item.quantity += 1;
+      renderCart();
+    }
+
+    function removeItem(id){
+      const index = cart.findIndex(item => item.id === id);
+      if(index !== -1){
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function calculateTotal(){
+      return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+
+    function renderCart(){
+      if(cart.length === 0){
+        cartList.innerHTML = '<div class="cart-empty">Seu carrinho está vazio.</div>';
+        cartTotal.textContent = formatPrice(0);
+        floatingCartCount.textContent = "0";
+        return;
+      }
+
+      cartList.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-note">${formatPrice(item.price)} cada</div>
+            </div>
+            <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+          </div>
+
+          <div class="cart-item-controls">
+            <div class="qty-box">
+              <button class="qty-btn" onclick="decreaseItem('${item.id}')">-</button>
+              <span class="qty-value">${item.quantity}</span>
+              <button class="qty-btn" onclick="increaseItem('${item.id}')">+</button>
+            </div>
+
+            <button class="remove-btn" onclick="removeItem('${item.id}')">Remover</button>
+          </div>
+        </div>
+      `).join("");
+
+      cartTotal.textContent = formatPrice(calculateTotal());
+      floatingCartCount.textContent = countItems();
+    }
+
+    addButtons.forEach(button => {
+      button.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+
+        const item = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: Number(card.dataset.price)
+        };
+
+        addToCart(item);
+      });
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        cards.forEach(card => {
+          const category = card.dataset.category;
+
+          if(filter === "todos" || category === filter){
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    paymentMethod.addEventListener("change", () => {
+      if (paymentMethod.value === "Dinheiro") {
+        changeFor.style.display = "block";
+      } else {
+        changeFor.style.display = "none";
+        changeFor.value = "";
+      }
+    });
+
+    openCartBtn.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    clearCartBtn.addEventListener("click", () => {
+      cart.length = 0;
+      renderCart();
+    });
+
+    sendWhatsAppBtn.addEventListener("click", () => {
+      if(cart.length === 0){
+        alert("Adicione pelo menos uma pizza ao carrinho.");
+        return;
+      }
+
+      const name = customerName.value.trim();
+      const address = customerAddress.value.trim();
+      const note = customerNote.value.trim();
+      const payment = paymentMethod.value;
+      const change = changeFor.value.trim();
+
+      if(!payment){
+        alert("Selecione a forma de pagamento.");
+        return;
+      }
+
+      let message = "Olá! Quero fazer um pedido:%0A%0A";
+
+      if(name){
+        message += `*Nome:* ${name}%0A`;
+      }
+
+      if(address){
+        message += `*Endereço:* ${address}%0A`;
+      }
+
+      message += `%0A*Forma de pagamento:* ${payment}%0A`;
+
+      if(payment === "Dinheiro" && change){
+        message += `*Troco para:* ${change}%0A`;
+      }
+
+      message += "%0A*Itens do pedido:*%0A";
+
+      cart.forEach(item => {
+        message += `- ${item.name} x${item.quantity} = ${formatPrice(item.price * item.quantity)}%0A`;
+      });
+
+      message += `%0A*Total:* ${formatPrice(calculateTotal())}%0A`;
+
+      if(note){
+        message += `%0A*Observações:* ${note}%0A`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(url, "_blank");
+    });
+
+    window.decreaseItem = decreaseItem;
+    window.increaseItem = increaseItem;
+    window.removeItem = removeItem;
+
+    renderCart();
+  </script>
+</body>
+</html>
